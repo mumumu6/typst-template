@@ -1,4 +1,6 @@
 #import "config-state.typ": *
+#import "@preview/showybox:2.0.4": showybox
+
 
 #let kintou(width, s) = box(width: width, s.text.clusters().join(h(1fr)))
 #let scatter(s) = h(1fr) + s.text.clusters().join(h(2fr)) + h(1fr)
@@ -186,3 +188,16 @@
     ]
   ]
 }
+
+// 問題などを書く簡易的な箱
+
+#let problem = showybox.with(
+  frame: (
+    border-color: rgb("#4273df"),
+    title-color: rgb("#4273df"),
+    body-color: rgb("#eff6ff"),
+    radius: 5pt,
+    thickness: 0.8pt,
+  ),
+  breakable: true,
+)
